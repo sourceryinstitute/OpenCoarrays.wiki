@@ -1,5 +1,5 @@
-CAF 1 2017-09-12 OpenCoarrays "caf compiler wrapper manual"
-===========================================================
+CAF 1 2017-09-12 OpenCoarrays-1.9.1 "caf compiler wrapper manual"
+=================================================================
 
 NAME
 ----
