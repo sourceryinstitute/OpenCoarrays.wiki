@@ -9,7 +9,7 @@ caf - OpenCoarrays compiler wrapper to compile and link coarray Fortran source f
 SYNOPSIS
 --------
 
-`caf`[compiler-options] [linker-options] *\<fortran-source-file\>* [*object-files*] [libraries]
+`caf` [compiler-options] [linker-options] *\<fortran-source-file\>* [*object-files*] [libraries]
 
 DESCRIPTION
 -----------
