@@ -4,7 +4,7 @@ CAF 1 2017-09-12 OpenCoarrays-1.9.1 "caf compiler wrapper manual"
 NAME
 ----
 
-caf - OpenCoarrays compiler wrapper to compile and link coarray Fortran source files and programs
+`caf` - OpenCoarrays compiler wrapper to compile and link coarray Fortran source files and programs
 
 SYNOPSIS
 --------
