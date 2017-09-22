@@ -4,18 +4,18 @@ CAFRUN 1 2017-09-12 OpenCoarrays-1.9.1 "cafrun coarray Fortran job launcher manu
 NAME
 ----
 
-cafrun - Coarray Fortran executable launcher for OpenCoarrays
+`cafrun` - Coarray Fortran executable launcher for OpenCoarrays
 
 SYNOPSIS
 --------
 
-`cafrun` [`-s`] `-np` `\<N\>` *\</path/to/coarray-executable\>* [arg1 [arg2 ...]]
+`cafrun` [`-s`] `-np` \<N\> *\</path/to/coarray-executable\>* [arg1 [arg2 ...]]
 
 DESCRIPTION
 -----------
 
 `cafrun` is wrapper script which will launch Coarray Fortran
-executables across `\<N\>` images using the appropriate parallel
+executables across \<N\> images using the appropriate parallel
 runtime that OpenCoarrays was compiled against, (e.g.,
 mpiexec(1)). `cafrun` ensures the correct flags are passed to the
 parallel runtime job launcher, as determined by system introspection
