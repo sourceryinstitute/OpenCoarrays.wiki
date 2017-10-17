@@ -35,4 +35,4 @@ brew tap homebrew/versions
 brew install gcc@<maj-rev>
 ```
 
-Where `<maj-rev>` is `5` or `6`. (For older GCCs in the 4.x branch there may be a few available i.e. `4.9`, `4.8` etc. Try `brew search gcc` after you ran `brew tap homebrew/versions`)
+Where `<maj-rev>` is `5` or `6`. (For older GCCs in the 4.x branch there may be a few available i.e. `4.9`, `4.8` etc. Try `brew search gcc` after you ran `brew tap homebrew/versions`.) Other major versions installed with the `@<maj-rev>` syntax are installed in parallel and have the `-<maj-rev>` suffix on all the installed binaries, so no `brew switch gcc ...` is required.
