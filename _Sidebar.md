@@ -7,7 +7,7 @@
 ### [Allocatable components compatibility](https://github.com/sourceryinstitute/OpenCoarrays/wiki/Allocatable-components-compatibility-table)
 
 ### [Mac Homebrew](brew.sh) tips and tricks
-- [Upgrade to GCC/GFortran trunk]()
+- [Upgrade to GCC/GFortran trunk](https://github.com/sourceryinstitute/OpenCoarrays/wiki/How-to-install-OpenCoarrays-with-Homebrew-using-MPICH-(not-OpenMPI))
 - [Build OpenCoarrays from source with GCC and MPICH]()
 
 | [![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays) |
