@@ -1,10 +1,14 @@
-# [Home](https://github.com/sourceryinstitute/OpenCoarrays/wiki)
+## [Home](https://github.com/sourceryinstitute/OpenCoarrays/wiki)
 
-## Wrapper script man pages
+### Wrapper script man pages
 - [`caf` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/caf.1.md)
 - [`cafrun` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/cafrun.1.md)
 
+### [Allocatable components compatibility]
 
+### [Mac Homebrew](brew.sh) tips and tricks
+- [Upgrade to GCC/GFortran trunk]()
+- [Build OpenCoarrays from source with GCC and MPICH]()
 
 | [![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays) |
 |:--- |
