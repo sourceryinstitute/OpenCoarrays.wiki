@@ -1,8 +1,7 @@
-[![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays)
-
-[![Release Downloads][download img]][Releases]
-
-[![GitHub release][release img]](https://github.com/sourceryinstitute/OpenCoarrays/releases/latest)
+| [![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays) |
+|:--- |
+| [![Release Downloads][download img]][Releases] |
+| [![GitHub release][release img]](https://github.com/sourceryinstitute/OpenCoarrays/releases/latest) |
 
 [build img]: https://img.shields.io/travis/sourceryinstitute/OpenCoarrays.svg?style=flat-square "Build badge"
 [CI Master Branch]: https://travis-ci.org/sourceryinstitute/OpenCoarrays?branch=master "View Travis-CI builds"
