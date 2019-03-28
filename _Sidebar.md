@@ -8,7 +8,7 @@
 
 ### [Mac Homebrew](brew.sh) tips and tricks
 - [Upgrade to GCC/GFortran trunk](https://github.com/sourceryinstitute/OpenCoarrays/wiki/How-to-install-OpenCoarrays-with-Homebrew-using-MPICH-(not-OpenMPI))
-- [Build OpenCoarrays from source with GCC and MPICH]()
+- [Build OpenCoarrays from source with GCC and MPICH](https://github.com/sourceryinstitute/OpenCoarrays/wiki/Using-Homebrew-to-upgrade-GCC-to-trunk)
 
 | [![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays) |
 |:--- |
