@@ -1,3 +1,8 @@
+- [Home](https://github.com/sourceryinstitute/OpenCoarrays/wiki)
+- [`caf` manpage]()
+- [`cafrun` manpage]()
+- 
+
 | [![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays) |
 |:--- |
 | [![Release Downloads][download img]][Releases] |
