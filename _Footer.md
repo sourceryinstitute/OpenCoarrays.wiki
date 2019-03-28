@@ -1,8 +1,5 @@
 <div align="center">
 
-[![CI Build Status][build img]](https://travis-ci.org/sourceryinstitute/OpenCoarrays)
-[![Release Downloads][download img]][Releases]
-[![GitHub release][release img]](https://github.com/sourceryinstitute/OpenCoarrays/releases/latest)
 [![GitHub forks](https://img.shields.io/github/forks/sourceryinstitute/OpenCoarrays.svg?style=social&label=Fork)](https://github.com/sourceryinstitute/OpenCoarrays/fork)
 [![GitHub stars](https://img.shields.io/github/stars/sourceryinstitute/OpenCoarrays.svg?style=social&label=Star)](https://github.com/sourceryinstitute/OpenCoarrays)
 [![GitHub watchers](https://img.shields.io/github/watchers/sourceryinstitute/OpenCoarrays.svg?style=social&label=Watch)](https://github.com/sourceryinstitute/OpenCoarrays)
