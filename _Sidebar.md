@@ -4,7 +4,7 @@
 - [`caf` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/caf.1.md)
 - [`cafrun` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/cafrun.1.md)
 
-### [Allocatable components compatibility]
+### [Allocatable components compatibility](https://github.com/sourceryinstitute/OpenCoarrays/wiki/Allocatable-components-compatibility-table)
 
 ### [Mac Homebrew](brew.sh) tips and tricks
 - [Upgrade to GCC/GFortran trunk]()
