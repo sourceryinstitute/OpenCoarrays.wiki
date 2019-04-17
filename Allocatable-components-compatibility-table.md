@@ -1,4 +1,4 @@
-coarray kind | example | gfortran support | ocaf support
+coarray kind | example | gfortran support | caf support
 ----------------|-------------|----------------------|------------------
 global saved coarrays of intrinsic types | float, saved :: caf[*] | yes | yes
 global allocatable coarrays of intrinsic types | float, allocatable :: caf[*] | yes | yes
