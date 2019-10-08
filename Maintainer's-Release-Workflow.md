@@ -29,4 +29,7 @@ make -j 4 install
 ctest --output-on-failure
 make uninstall
 ```
-6. Generate the source archive, the cryptographic checksums, and if possible the detatched GPG signature of the cryptographic checksum
+6. Generate the source archive, the cryptographic checksums, and if possible the detatched GPG signature of the cryptographic checksum using:
+```
+make dist
+```
