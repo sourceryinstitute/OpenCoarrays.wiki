@@ -1,6 +1,6 @@
 # Maintainer's Release Workflow
 
-This page contains a step-by-step guide to releasing OpenCoarrays. In the future I hope to automate this further, based on watching for tags, however, for right now these steps are manual.
+This page contains a step-by-step guide to releasing OpenCoarrays. In the future I hope to automate this further, based on watching for tags, however, for right now these steps are manual. In addition, I have created a page dedicated to the standard [release notes template] where a preview of the template can be seen, and the raw markdown can easily be copied to the clipboard.
 
 ## Prerequisites
 
