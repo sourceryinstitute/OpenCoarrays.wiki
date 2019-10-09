@@ -22,14 +22,9 @@ Copy and paste this to get started on a [new draft release]:
 
 <div align="center">
 
-[![Github Releases (by Asset)][downloads badge]][primary release asset]  [![license][license badge]][license link] [![Twitter URL][twitter badge]][do tweet]
-
-<!-- [![Build Status][tag build badge]][tag build link] -->
+[![Github Releases (by Asset)][downloads badge]][primary release asset] [![Build Status][tag build badge]][tag build link] [![license][license badge]][license link] [![Twitter URL][twitter badge]][do tweet]
 
 </div>
-
-<!-- notes specific to this release --> 
-
 New Functionality
 -----------------
 
@@ -90,13 +85,9 @@ Please see [the installation instructions] for more details on how to build and 
 
 <div align="center">
 
-[![Github Releases (by Asset)][downloads badge]][primary release asset]  [![license][license badge]][license link] [![Twitter URL][twitter badge]][do tweet]
-
-<!-- [![Build Status][tag build badge]][tag build link] -->
+[![Github Releases (by Asset)][downloads badge]][primary release asset] [![Build Status][tag build badge]][tag build link] [![license][license badge]][license link] [![Twitter URL][twitter badge]][do tweet]
 
 </div>
-
-<!-- notes specific to this release --> 
 
 New Functionality
 -----------------
