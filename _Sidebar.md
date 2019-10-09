@@ -1,6 +1,6 @@
 ## [Home](https://github.com/sourceryinstitute/OpenCoarrays/wiki)
 
-### Wrapper script man pages
+### `man` pages
 - [`caf` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/caf.1.md)
 - [`cafrun` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/cafrun.1.md)
 
@@ -16,6 +16,11 @@
 |:--- |
 | [![Release Downloads][download img]][Releases] |
 | [![GitHub release][release img]](https://github.com/sourceryinstitute/OpenCoarrays/releases/latest) |
+
+[![Packaging status][repology-badge]][OC-on-repology]
+
+[OC-on-repology]: https://repology.org/project/opencoarrays/versions
+[repology-badge]: https://repology.org/badge/vertical-allrepos/opencoarrays.svg
 
 [build img]: https://img.shields.io/travis/sourceryinstitute/OpenCoarrays.svg?style=flat-square "Build badge"
 [CI Master Branch]: https://travis-ci.org/sourceryinstitute/OpenCoarrays?branch=master "View Travis-CI builds"
