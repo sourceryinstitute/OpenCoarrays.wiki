@@ -17,10 +17,13 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
 ## Release procedure
 
 1. Turn off branch protection on master for administrators in the [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches).
-2. `git checkout master` and git the latest version `git pull origin master`
+2. `git checkout master` and get the latest version `git pull origin master`
 3. Edit and commit the version number in `.VERSION`
-4. Create a signed tag (if you have GPG setup, or an annotated tag if you don't: `git tag -s x.y.z <commit-sha>` for a signed tag and `git tag -a x.y.z <commit-sha>` for an annotated tag
-5. Build, test, install and uninstall OpenCoarrays to ensure that everything works as expected:
+4. Create a signed tag (if you have GPG setup, or an annotated tag if you don't):
+   1. For a signed tag: `git tag -s x.y.z <commit-sha>` 
+   2. For an annotated tag: `git tag -a x.y.z <commit-sha>`
+5. Checkout the tag: `git checkout <x.y.z>`
+6. Build, test, install and uninstall OpenCoarrays to ensure that everything works as expected:
 ```
 mkdir build
 cd build
@@ -29,7 +32,43 @@ make -j 4 install
 ctest --output-on-failure
 make uninstall
 ```
-6. Generate the source archive, the cryptographic checksums, and if possible the detatched GPG signature of the cryptographic checksum using:
+7. Generate the source archive, the cryptographic checksums, and, if possible, the detached GPG signature of the cryptographic checksum using:
 ```
 make dist
 ```
+8. Verify checksum, and signatures (if present):
+   1. `shasum -c opencoarrays-<x.y.z>-SHA256.txt` on macOS or `sha256sum -c opencoarrays-<x.y.z>-SHA256.txt` on Linux
+   2. `gpg --verify opencoarrays-<x.y.z>-SHA256.txt.asc`
+   3. `gpg --verify OpenCoarrays-<x.y.z>.tar.gz.asc`
+9. Extract and test the source archive outside of the git project, using sudo privileges if possible:
+```
+mkdir ~/tmp
+cp OpenCoarrays-<x.y.z>.tar.gz ~/tmp
+cd ~/tmp
+tar -xvf OpenCoarrays-<x.y.z>.tar.gz
+cd OpenCoarrays-<x.y.z>
+mkdir build
+cd build
+cmake -Wdev ..
+sudo make -j 4 install
+caf --version # double check things look ok
+caf --show
+cafrun --version
+cafrun --show
+sudo ctest --output-on-failure
+sudo make uninstall
+cd ~/tmp
+sudo rm -r OpenCoarrays-<x.y.z>
+```
+10. If everything is looking good, then push the tags and release!
+    1. `git push --tags origin`
+    2. Draft a new release or edit current draft (https://github.com/sourceryinstitute/OpenCoarrays/releases)
+    3. Upload __to the release assets area, *NOT* just in the text of the release__:
+       1. OpenCoarrays-<x.y.z>.tar.gz
+       2. opencoarrays-<x.y.z>-SHA256.txt
+       3. OpenCoarrays-<x.y.z>.tar.gz.asc (if gpg signed)
+       4. opencoarrays-<x.y.z>-SHA256.txt.asc (if gpg signed)
+11. Select `<x.y.z>` as the version to release and ensure that it says `✔️ Existing tag` below it. You may need to refresh your browser or wait for the GitHub interface to realize you've pushed up your tag.
+12. You should copy the release template as the starting point for the release message in github and edit the description of the release and the links that have comments saying they need to be updated.
+13. Re-enable branch protection for master for administrators and prevent users from pushing to master in [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches)
+14. Profit! (And checkout master locally so you're not on a detatched head: `git checkout master`)
