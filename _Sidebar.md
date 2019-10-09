@@ -4,6 +4,8 @@
 - [`caf` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/caf.1.md)
 - [`cafrun` manpage](https://github.com/sourceryinstitute/OpenCoarrays/wiki/cafrun.1.md)
 
+### [Creating a release]
+
 ### [Allocatable components compatibility](https://github.com/sourceryinstitute/OpenCoarrays/wiki/Allocatable-components-compatibility-table)
 
 ### [Mac Homebrew](brew.sh) tips and tricks
@@ -20,3 +22,4 @@
 [download img]: https://img.shields.io/github/downloads/sourceryinstitute/OpenCoarrays/total.svg?style=flat-square "Download count badge"
 [release img]: https://img.shields.io/github/release/sourceryinstitute/OpenCoarrays.svg?style=flat-square "Latest release badge"
 [Releases]: https://github.com/sourceryinstitute/OpenCoarrays/releases
+[Creating a release]: https://github.com/sourceryinstitute/OpenCoarrays/wiki/Maintainer's-Release-Workflow
