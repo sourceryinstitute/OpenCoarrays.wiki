@@ -24,63 +24,63 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
    2. For an annotated tag: `git tag -a x.y.z <commit-sha>`
 5. Checkout the tag: `git checkout <x.y.z>`
 6. Build, test, install and uninstall OpenCoarrays to ensure that everything works as expected:
-```
-mkdir build
-cd build
-cmake -Wdev ..
-make -j 4 install
-ctest --output-on-failure
-make uninstall
-```
+   ```
+   mkdir build
+   cd build
+   cmake -Wdev ..
+   make -j 4 install
+   ctest --output-on-failure
+   make uninstall
+   ```
 7. Generate the source archive, the cryptographic checksums, and, if possible, the detached GPG signature of the cryptographic checksum using:
-```
-make dist
-```
+   ```
+   make dist
+   ```
 8. Verify checksum, and signatures (if present):
    1. `shasum -c opencoarrays-<x.y.z>-SHA256.txt` on macOS or `sha256sum -c opencoarrays-<x.y.z>-SHA256.txt` on Linux
    2. `gpg --verify opencoarrays-<x.y.z>-SHA256.txt.asc`
    3. `gpg --verify OpenCoarrays-<x.y.z>.tar.gz.asc`
 9. Extract and test the source archive outside of the git project, using sudo privileges if possible:
-```
-mkdir ~/tmp
-cp OpenCoarrays-<x.y.z>.tar.gz ~/tmp
-cd ~/tmp
-tar -xvf OpenCoarrays-<x.y.z>.tar.gz
-cd OpenCoarrays-<x.y.z>
-mkdir build
-cd build
-cmake -Wdev ..
-sudo make -j 4 install
-caf --version # double check things look ok
-caf --show
-cafrun --version
-cafrun --show
-sudo ctest --output-on-failure
-sudo make uninstall
-cd ~/tmp
-sudo rm -r OpenCoarrays-<x.y.z>
-```
+   ```
+   mkdir ~/tmp
+   cp OpenCoarrays-<x.y.z>.tar.gz ~/tmp
+   cd ~/tmp
+   tar -xvf OpenCoarrays-<x.y.z>.tar.gz
+   cd OpenCoarrays-<x.y.z>
+   mkdir build
+   cd build
+   cmake -Wdev ..
+   sudo make -j 4 install
+   caf --version # double check things look ok
+   caf --show
+   cafrun --version
+   cafrun --show
+   sudo ctest --output-on-failure
+   sudo make uninstall
+   cd ~/tmp
+   sudo rm -r OpenCoarrays-<x.y.z>
+   ```
 10. If everything is looking good, then push the tags and release!
-  1. `git push --tags origin`
-  2. Draft a new release or edit current draft (https://github.com/sourceryinstitute/OpenCoarrays/releases)
-  3. Upload __to the release assets area, *NOT* just in the text of the release__:
-     - OpenCoarrays-<x.y.z>.tar.gz
-     - opencoarrays-<x.y.z>-SHA256.txt
-     - OpenCoarrays-<x.y.z>.tar.gz.asc (if gpg signed)
-     - opencoarrays-<x.y.z>-SHA256.txt.asc (if gpg signed)
+    1. `git push --tags origin`
+    2. Draft a new release or edit current draft (https://github.com/sourceryinstitute/OpenCoarrays/releases)
+    3. Upload __to the release assets area, *NOT* just in the text of the release__:  
+       `OpenCoarrays-<x.y.z>.tar.gz`   
+       `opencoarrays-<x.y.z>-SHA256.txt`  
+       `OpenCoarrays-<x.y.z>.tar.gz.asc` (if gpg signed)  
+       `opencoarrays-<x.y.z>-SHA256.txt.asc` (if gpg signed)  
 11. Select `<x.y.z>` as the version to release and ensure that it says `✔️ Existing tag` below it. You may need to refresh your browser or wait for the GitHub interface to realize you've pushed up your tag.
 12. You should copy the release template as the starting point for the release message in github and edit the description of the release and the links that have comments saying they need to be updated.
 13. Re-enable branch protection for master for administrators and prevent users from pushing to master in [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches)
 14. Profit! (And checkout master locally so you're not on a detatched head: `git checkout master`)
 15. __Optional further steps__: Submit a PR to update Homebrew:
-  1. Copy the sha256 hash from `opencoarrays-<x.y.z>-SHA256.txt` to your clipboard
-  2. Navigate to https://github.com/sourceryinstitute/OpenCoarrays/releases so you can get ready to copy the link to the release asset; it should look like:
-```
-https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz
-```
-  3. Make sure `HOMEBREW_DEVELOPER=1` and `HOMBREW_FORCE_VENDOR_RUBY=1` are set and `export`ed in your environment
-  4. Run:
-```
-brew bump-formula-pr --strict --url=https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz --sha256=<paste sha245 from clipboard> --verbose opencoarrays
-```
-If all goes well you will be taken to a page like https://github.com/Homebrew/homebrew-core/pull/45035
+    1. Copy the sha256 hash from `opencoarrays-<x.y.z>-SHA256.txt` to your clipboard
+    2. Navigate to https://github.com/sourceryinstitute/OpenCoarrays/releases so you can get ready to copy the link to the release asset; it should look like:
+       ```
+       https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz
+       ```
+    3. Make sure `HOMEBREW_DEVELOPER=1` and `HOMBREW_FORCE_VENDOR_RUBY=1` are set and `export`ed in your environment
+    4. Run:  
+       ```
+       brew bump-formula-pr --strict --url=https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz --sha256=<paste sha245 from clipboard> --verbose opencoarrays  
+       ```
+       If all goes well a page like https://github.com/Homebrew/homebrew-core/pull/45035 will open with your PR in the browser
