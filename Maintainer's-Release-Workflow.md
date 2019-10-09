@@ -69,7 +69,7 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
        `OpenCoarrays-<x.y.z>.tar.gz.asc` (if gpg signed)  
        `opencoarrays-<x.y.z>-SHA256.txt.asc` (if gpg signed)  
 11. Select `<x.y.z>` as the version to release and ensure that it says `✔️ Existing tag` below it. You may need to refresh your browser or wait for the GitHub interface to realize you've pushed up your tag.
-12. You should copy the release template as the starting point for the release message in github and edit the description of the release and the links that have comments saying they need to be updated.
+12. You should copy the [release notes template] as the starting point for the release message in github and edit the description of the release and the links that have comments saying they need to be updated.
 13. Re-enable branch protection for master for administrators and prevent users from pushing to master in [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches)
 14. Profit! (And checkout master locally so you're not on a detatched head: `git checkout master`)
 15. __Optional further steps__: Submit a PR to update Homebrew:
@@ -84,3 +84,5 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
        brew bump-formula-pr --strict --url=https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz --sha256=<paste sha245 from clipboard> --verbose opencoarrays  
        ```
        If all goes well a page like https://github.com/Homebrew/homebrew-core/pull/45035 will open with your PR in the browser
+
+[release notes template]: https://github.com/sourceryinstitute/OpenCoarrays/wiki/Release-notes-template
