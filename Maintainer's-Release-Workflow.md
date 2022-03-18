@@ -16,8 +16,8 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
 
 ## Release procedure
 
-1. Turn off branch protection on master for administrators in the [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches).
-2. `git checkout master` and get the latest version `git pull origin master`
+1. Turn off branch protection on `main` for administrators in the [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches).
+2. `git checkout main` and get the latest version `git pull origin main`
 3. Edit and commit the version number in `.VERSION`
 4. Create a signed tag (if you have GPG setup, or an annotated tag if you don't):
    1. For a signed tag: `git tag -s x.y.z <commit-sha>` 
@@ -70,8 +70,8 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
        `opencoarrays-<x.y.z>-SHA256.txt.asc` (if gpg signed)  
 11. Select `<x.y.z>` as the version to release and ensure that it says `✔️ Existing tag` below it. You may need to refresh your browser or wait for the GitHub interface to realize you've pushed up your tag.
 12. You should copy the [release notes template] as the starting point for the release message in github and edit the description of the release and the links that have comments saying they need to be updated.
-13. Re-enable branch protection for master for administrators and prevent users from pushing to master in [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches)
-14. Profit! (And checkout master locally so you're not on a detatched head: `git checkout master`)
+13. Re-enable branch protection for main for administrators and prevent users from pushing to main in [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches)
+14. Profit! (And checkout main locally so you're not on a detatched head: `git checkout main`)
 15. __Optional further steps__: Submit a PR to update Homebrew:
     1. Copy the sha256 hash from `opencoarrays-<x.y.z>-SHA256.txt` to your clipboard
     2. Navigate to https://github.com/sourceryinstitute/OpenCoarrays/releases so you can get ready to copy the link to the release asset; it should look like:
