@@ -46,9 +46,8 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
    cd ~/tmp
    tar -xvf OpenCoarrays-<x.y.z>.tar.gz
    cd OpenCoarrays-<x.y.z>
-   mkdir build
+   cmake -B build -Wdev .
    cd build
-   cmake -Wdev ..
    sudo make -j 4 install
    caf --version # double check things look ok
    caf --show
