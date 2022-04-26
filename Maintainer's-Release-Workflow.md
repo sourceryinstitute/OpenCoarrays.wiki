@@ -25,9 +25,8 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
 5. Checkout the tag: `git checkout <x.y.z>`
 6. Build, test, install and uninstall OpenCoarrays to ensure that everything works as expected:
    ```
-   mkdir build
+   cmake -B build -Wdev .
    cd build
-   cmake -Wdev ..
    make -j 4 install
    ctest --output-on-failure
    make uninstall
