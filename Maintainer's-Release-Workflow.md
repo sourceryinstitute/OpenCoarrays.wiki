@@ -18,9 +18,11 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
 
 1. Turn off branch protection on `main` for administrators in the [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches).
 2. `git checkout main` and get the latest version `git pull origin main`
-3. Edit and commit the version number in `.VERSION`
+3. Update the version number and commit:
+   1. The fallback version number on line 3 of `.VERSION`
+   2. The man pages: in the `wiki` submodule (`git submodule update --init wiki`, then `git switch master` and `git pull` in `wiki/`), set the version and date in the title lines of `caf.1.md.md` and `cafrun.1.md.md`, commit, and `git push origin master`. Then regenerate the man pages from the repo root with `md2man-roff wiki/caf.1.md.md | sed 's/[[:space:]]*$//' > doc/man/man1/caf.1` (same for `cafrun`) and commit them together with the `wiki` submodule pin
 4. Create a signed tag (if you have GPG setup, or an annotated tag if you don't):
-   1. For a signed tag: `git tag -s x.y.z <commit-sha>` 
+   1. For a signed tag: `git tag -s x.y.z <commit-sha>`
    2. For an annotated tag: `git tag -a x.y.z <commit-sha>`
 5. Checkout the tag: `git checkout <x.y.z>`
 6. Build, test, install and uninstall OpenCoarrays to ensure that everything works as expected:
@@ -66,20 +68,21 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
        `opencoarrays-<x.y.z>-SHA256.txt`  
        `OpenCoarrays-<x.y.z>.tar.gz.asc` (if gpg signed)  
        `opencoarrays-<x.y.z>-SHA256.txt.asc` (if gpg signed)  
+       `opencoarrays-<x.y.z>-GPG.comment` (if gpg signed)  
 11. Select `<x.y.z>` as the version to release and ensure that it says `✔️ Existing tag` below it. You may need to refresh your browser or wait for the GitHub interface to realize you've pushed up your tag.
 12. You should copy the [release notes template] as the starting point for the release message in github and edit the description of the release and the links that have comments saying they need to be updated.
 13. Re-enable branch protection for main for administrators and prevent users from pushing to main in [settings](https://github.com/sourceryinstitute/OpenCoarrays/settings/branches)
 14. Profit! (And checkout main locally so you're not on a detatched head: `git checkout main`)
 15. __Optional further steps__: Submit a PR to update Homebrew:
-    1. Copy the sha256 hash from `opencoarrays-<x.y.z>-SHA256.txt` to your clipboard
-    2. Navigate to https://github.com/sourceryinstitute/OpenCoarrays/releases so you can get ready to copy the link to the release asset; it should look like:
+    1. Check https://github.com/Homebrew/homebrew-core/pulls?q=opencoarrays first: Homebrew's BrewTestBot may already have opened a version bump PR
+    2. Copy the sha256 hash from `opencoarrays-<x.y.z>-SHA256.txt` to your clipboard
+    3. Navigate to https://github.com/sourceryinstitute/OpenCoarrays/releases so you can get ready to copy the link to the release asset; it should look like:
        ```
        https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz
        ```
-    3. Make sure `HOMEBREW_DEVELOPER=1` and `HOMBREW_FORCE_VENDOR_RUBY=1` are set and `export`ed in your environment
     4. Run:  
        ```
-       brew bump-formula-pr --strict --url=https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz --sha256=<paste sha245 from clipboard> --verbose opencoarrays  
+       brew bump-formula-pr --strict --url=https://github.com/sourceryinstitute/OpenCoarrays/releases/download/<x.y.z>/OpenCoarrays-<x.y.z>.tar.gz --sha256=<paste sha256 from clipboard> --verbose opencoarrays
        ```
        If all goes well a page like https://github.com/Homebrew/homebrew-core/pull/45035 will open with your PR in the browser
 

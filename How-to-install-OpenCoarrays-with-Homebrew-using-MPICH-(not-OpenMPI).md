@@ -1,26 +1,63 @@
-# Homebrew recipes for OpenCoarrays
+# Build OpenCoarrays with Homebrew GCC and MPICH
 
-## Install OpenCoarrays using Clang & GFortran, linking with MPICH
+Homebrew's `opencoarrays` formula is built with `gcc@13` and Open MPI,
+and depends on both. OpenCoarrays 2.10.3 does not work with Open MPI
+and GFortran 14 or later ([#793]). To use Homebrew's latest GCC, use
+MPICH instead, in one of two ways.
 
-```
-brew unlink openmpi || true # make sure you unlink OpenMPI
-brew link mpich || brew install mpich # Link or install MPICH
-brew install --build-from-source OpenCoarrays # Build OpenCoarrays from source while MPICH is linked
-```
+## With the `zbeekman/tap` formula (recommended)
 
-## Install OpenCoarrays using GCC 7 & GFortran 7, linking with MPICH
+The `opencoarrays-mpich` formula in [zbeekman/tap] builds OpenCoarrays
+with Homebrew's latest `gcc` and `mpich`. It uses MPICH even when Open
+MPI is installed and linked. It conflicts with `opencoarrays`, because
+both install `caf` and `cafrun`.
 
-```
-brew unlink openmpi || true
-brew link mpich || brew install mpich
-brew install --build-from-source --cc=gcc-7 OpenCoarrays
-```
-
-## Install MPICH & OpenCoarrays using gcc 7 (not clang)
+OpenCoarrays 2.10.3 does not build with GFortran 15 or later on macOS
+([#809]), and Homebrew's `gcc` is GFortran 15 or later. Until the next
+OpenCoarrays release, install the development version from `main`:
 
 ```
-brew unlink openmpi || true
-brew reinstall --cc=gcc-7 --build-from-source mpich || \
-   brew install --cc=gcc-7 --build-from-source mpich
-brew install --build-from-source --cc=gcc-7 OpenCoarrays
+brew uninstall opencoarrays || true
+brew install --HEAD zbeekman/tap/opencoarrays-mpich
 ```
+
+After the next release, install the stable version instead. If you
+installed the development version, uninstall it first:
+
+```
+brew uninstall opencoarrays-mpich || true
+brew install zbeekman/tap/opencoarrays-mpich
+```
+
+See the [zbeekman/tap] README for tapping and trusting the tap.
+
+## From source
+
+1. Install the tools. MPICH and Open MPI conflict in Homebrew: only one
+   of them can be linked at a time.
+
+   ```
+   brew unlink open-mpi || true
+   brew install gcc mpich cmake
+   brew link mpich
+   ```
+
+   `mpiexec --version` must now report `HYDRA` (MPICH's launcher).
+
+2. From an OpenCoarrays source tree (a release tarball or a git clone),
+   build, test, and install. Replace `<N>` with the major version of
+   Homebrew's GCC (`brew list --versions gcc`):
+
+   ```
+   cmake -S . -B build -DCMAKE_Fortran_COMPILER=gfortran-<N> -DCMAKE_C_COMPILER=gcc-<N> -DCMAKE_INSTALL_PREFIX="${HOME}/opt/opencoarrays"
+   cmake --build build -j 8
+   ctest --test-dir build --output-on-failure
+   cmake --install build
+   ```
+
+3. Put `${HOME}/opt/opencoarrays/bin` on your `PATH` to use `caf` and
+   `cafrun`.
+
+[#793]: https://github.com/sourceryinstitute/OpenCoarrays/issues/793
+[#809]: https://github.com/sourceryinstitute/OpenCoarrays/issues/809
+[zbeekman/tap]: https://github.com/zbeekman/homebrew-tap

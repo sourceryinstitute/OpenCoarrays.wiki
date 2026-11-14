@@ -1,4 +1,4 @@
-CAFRUN 1 2017-09-12 OpenCoarrays-1.9.1 "cafrun coarray Fortran job launcher manual"
+CAFRUN 1 2026-11-14 OpenCoarrays-2.10.3 "cafrun coarray Fortran job launcher manual"
 ===================================================================================
 
 NAME
@@ -37,7 +37,7 @@ OPTIONS
   Print a brief help/usage message and return without
   performing any substantive action.
 
-`-np` \<N\>
+`-np` \<N\>, `-n` \<N\>
   Mandatory flag with argument to specify the number of Coarray
   Fortran images to be spawned. \<N\> must be a positive integer.
 
@@ -57,14 +57,14 @@ OPTIONS
   Print the default invocation of the underlying parallel
   runtime's job launcher (e.g., `mpiexec`), including what flags are
   passed, etc. This also functions as a dry-run for executing a
-  specific `cafrun` command, showing the user how the compiler would
-  be called with the additional files and arguments passed by the
-  user.
+  specific `cafrun` command, showing the user how the job launcher
+  would be called with the additional files and arguments passed by
+  the user.
 
 `--version`, `-V`, `-v`
   Print OpenCoarrays version and copyright information and exit.
 
-`--wrapping`, `--wraps`, `-w`
+`--wraps`, `-w`
   Report the version of the parallel runtime `cafrun` is wrapping and exit.
 
 BUGS
