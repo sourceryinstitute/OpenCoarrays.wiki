@@ -1,4 +1,4 @@
-CAF 1 2026-11-14 OpenCoarrays-2.10.3 "caf compiler wrapper manual"
+CAF 1 2026-11-18 OpenCoarrays-2.10.3 "caf compiler wrapper manual"
 =================================================================
 
 NAME
@@ -18,11 +18,13 @@ DESCRIPTION
 
 `caf` tries to be smart about how it calls the underlying compiler and linker. Any user specified libraries will be inserted before the OpenCoarrays library, *libcaf_mpi*, and before the parallel runtime libraries. This ensures that the linker will be able to resolve any references to the OpenCoarrays library and the parallel runtime library made by user supplied libraries. In addition, any options not recognized by `caf` itself (see OPTIONS below) are passed on to the underlying compiler. To see the default command `caf` will invoke, run `caf --show`. To see how `caf` would execute a specific command, i.e., perform a dry-run, pass the full command you wish to run, with the additional `--show` option as the very first option or argument after `caf`. (e.g., `caf --show -c foo.f90 -o foo.f90.o` or `caf --show foo.f90.o bar.f90.o -lblas -o a.out`)
 
+`caf` does not read `@file` response files; keep `-o`, `-c`, and `-fsyntax-only` on the command line.
+
 OPTIONS
 -------
 
 `--help`, `-h`
-  Print a brief help/usage message and return without performing any substantive action.
+  Print a brief help/usage message and return without performing any substantive action. When standard output is a terminal, show the message through a pager (see `PAGER` below); otherwise print it directly. Running `caf` with no arguments prints the same message and exits with status 1.
 
 `--show`, `-s`, `-show`
   Print the default invocation of the underlying compiler, including what flags are passed, etc. This also functions as a dry-run for executing a specific command, showing the user how the compiler would be called with the additional files and arguments passed by the user.
@@ -41,6 +43,9 @@ ENVIRONMENT
 
 `CAF_CODESIGN_IDENTIFIER`
   macOS only. The identifier to sign programs with. Keep it the same for every program. Overrides the CMake option of the same name. Default: `org.opencoarrays.caf`.
+
+`PAGER`
+  Pager for the usage message (`--help`, or no arguments) when standard output is a terminal. If `PAGER` is unset, `caf` uses less(1) with the options `-i -F -X -M -J`. Set it to an empty string or `cat` to turn paging off. If the pager is not installed, `caf` prints the message directly.
 
 BUGS
 ----
