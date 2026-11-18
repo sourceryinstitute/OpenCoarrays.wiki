@@ -9,7 +9,7 @@ NAME
 SYNOPSIS
 --------
 
-`cafrun` [`-s`] `-np` \<N\> *\</path/to/coarray-executable\>* [arg1 [arg2 ...]]
+`cafrun` [`-s`] [`--reenable-auto-cleanup`] `-np`|`-n` \<N\> *\</path/to/coarray-executable\>* [arg1 [arg2 ...]]
 
 DESCRIPTION
 -----------
@@ -20,8 +20,8 @@ runtime that OpenCoarrays was compiled against, (e.g.,
 mpiexec(1)). `cafrun` ensures the correct flags are passed to the
 parallel runtime job launcher, as determined by system introspection
 at OpenCoarrays build time. Advanced users may compile their Coarray
-Fortran code however they please, but we recommend using the caf(1)
-compiler wrapper script for a more user friendly experience.
+Fortran code however they please, but we recommend using the
+caf(1) compiler wrapper script for a more user friendly experience.
 
 To see the default command run by `cafrun`, add the `-s` or `--show`
 flags. To see how a specific command would be executed, simply

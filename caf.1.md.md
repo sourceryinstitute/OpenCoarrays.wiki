@@ -24,14 +24,14 @@ OPTIONS
 `--help`, `-h`
   Print a brief help/usage message and return without performing any substantive action.
 
-`--show`, `-s`
+`--show`, `-s`, `-show`
   Print the default invocation of the underlying compiler, including what flags are passed, etc. This also functions as a dry-run for executing a specific command, showing the user how the compiler would be called with the additional files and arguments passed by the user.
 
 `--version`, `-V`, `-v`
   Print OpenCoarrays version and copyright information and exit.
 
 `--wrapping`, `--wraps`, `-w`
-  Report the name and version of the Fortran compiler `caf` is wrapping and exit.
+  Report the full path of the Fortran compiler `caf` is wrapping and exit.
 
 ENVIRONMENT
 -----------
