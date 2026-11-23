@@ -24,6 +24,7 @@ This functionality uses `git describe` to return version numbers like `2.7.1-38-
 4. Create a signed tag (if you have GPG setup, or an annotated tag if you don't):
    1. For a signed tag: `git tag -s x.y.z <commit-sha>`
    2. For an annotated tag: `git tag -a x.y.z <commit-sha>`
+   3. __Never create a lightweight tag__ (`git tag x.y.z` with neither `-s` nor `-a`, which is also what some GUI clients create). The build gets its version from plain `git describe`, which skips lightweight tags. For example, 2.10.3 is a lightweight tag, so builds of `main` after it report `2.10.2-<n>-g<sha>` instead of `2.10.3-<n>-g<sha>`.
 5. Checkout the tag: `git checkout <x.y.z>`
 6. Build, test, install and uninstall OpenCoarrays to ensure that everything works as expected:
    ```
