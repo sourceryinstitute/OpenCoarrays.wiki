@@ -1,4 +1,4 @@
-CAF 1 2026-11-18 OpenCoarrays-2.10.3 "caf compiler wrapper manual"
+CAF 1 2026-11-23 OpenCoarrays-2.11.0 "caf compiler wrapper manual"
 =================================================================
 
 NAME

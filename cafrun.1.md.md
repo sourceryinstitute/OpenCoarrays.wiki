@@ -1,4 +1,4 @@
-CAFRUN 1 2026-11-14 OpenCoarrays-2.10.3 "cafrun coarray Fortran job launcher manual"
+CAFRUN 1 2026-11-23 OpenCoarrays-2.11.0 "cafrun coarray Fortran job launcher manual"
 ===================================================================================
 
 NAME
