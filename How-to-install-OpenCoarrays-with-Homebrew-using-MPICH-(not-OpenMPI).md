@@ -1,9 +1,10 @@
 # Build OpenCoarrays with Homebrew GCC and MPICH
 
-Homebrew's `opencoarrays` formula is built with `gcc@13` and Open MPI,
-and depends on both. OpenCoarrays 2.10.3 does not work with Open MPI
-and GFortran 14 or later ([#793]). To use Homebrew's latest GCC, use
-MPICH instead, in one of two ways.
+Homebrew's `opencoarrays` formula is built with an older, pinned GCC
+(`brew info opencoarrays` shows which) and Open MPI, and depends on
+both. OpenCoarrays does not work with Open MPI and GFortran 15 or later
+([#793]). To use Homebrew's latest GCC, use MPICH instead, in one of
+two ways.
 
 ## With the `zbeekman/tap` formula (recommended)
 
@@ -12,22 +13,13 @@ with Homebrew's latest `gcc` and `mpich`. It uses MPICH even when Open
 MPI is installed and linked. It conflicts with `opencoarrays`, because
 both install `caf` and `cafrun`.
 
-OpenCoarrays 2.10.3 does not build with GFortran 15 or later on macOS
-([#809]), and Homebrew's `gcc` is GFortran 15 or later. Until the next
-OpenCoarrays release, install the development version from `main`:
-
 ```
 brew uninstall opencoarrays || true
-brew install --HEAD zbeekman/tap/opencoarrays-mpich
-```
-
-After the next release, install the stable version instead. If you
-installed the development version, uninstall it first:
-
-```
-brew uninstall opencoarrays-mpich || true
 brew install zbeekman/tap/opencoarrays-mpich
 ```
+
+If you installed the development version with `--HEAD` before
+OpenCoarrays 2.11.0, run `brew uninstall opencoarrays-mpich` first.
 
 See the [zbeekman/tap] README for tapping and trusting the tap.
 
@@ -59,5 +51,4 @@ See the [zbeekman/tap] README for tapping and trusting the tap.
    `cafrun`.
 
 [#793]: https://github.com/sourceryinstitute/OpenCoarrays/issues/793
-[#809]: https://github.com/sourceryinstitute/OpenCoarrays/issues/809
 [zbeekman/tap]: https://github.com/zbeekman/homebrew-tap
